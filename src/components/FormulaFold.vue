@@ -6,7 +6,12 @@ defineProps<{
 
 <template>
   <details class="fold">
-    <summary>{{ title ?? '怎么算的' }}</summary>
+    <summary>
+      <span>{{ title ?? '计算公式与依据' }}</span>
+      <svg class="chev" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 8l4 4 4-4" />
+      </svg>
+    </summary>
     <div class="body">
       <slot />
     </div>
@@ -15,14 +20,22 @@ defineProps<{
 
 <style scoped>
 .fold {
-  margin: 8px 0 16px;
-  font-size: 13px;
-  color: var(--ink-soft);
+  margin-top: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
 }
 
 summary {
+  padding: 12px 14px;
   cursor: pointer;
-  color: var(--copper);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
   list-style: none;
 }
 
@@ -30,25 +43,26 @@ summary::-webkit-details-marker {
   display: none;
 }
 
-summary::before {
-  content: '▸ ';
+.chev {
+  color: var(--ink-3);
+  transition: transform 0.15s ease;
 }
 
-details[open] summary::before {
-  content: '▾ ';
+details[open] .chev {
+  transform: rotate(180deg);
 }
 
 .body {
-  margin-top: 8px;
-  padding: 10px 12px;
-  background: var(--white);
-  border: 1px dashed var(--line);
-  color: var(--ink);
-  line-height: 1.55;
+  padding: 0 14px 12px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
 }
 
 .body :deep(p) {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
 }
 
 .body :deep(p:last-child) {
@@ -57,8 +71,10 @@ details[open] summary::before {
 
 .body :deep(code) {
   font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: 12.5px;
-  background: var(--chip);
-  padding: 1px 4px;
+  font-size: 12px;
+  background: #edf4f0;
+  color: var(--ink);
+  padding: 1px 5px;
+  border-radius: 4px;
 }
 </style>

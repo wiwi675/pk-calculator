@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { doseVolume, percentToMgPerMl } from './doseVolume'
+import { doseVolume, percentToMgPerMl, requiredConcentration } from './doseVolume'
 
 describe('percentToMgPerMl', () => {
   it('treats 1% w/v as 10 mg/mL', () => {
@@ -19,6 +19,7 @@ describe('doseVolume', () => {
     expect(r).not.toBeNull()
     expect(r!.massMg).toBeCloseTo(0.25, 10)
     expect(r!.singleMl).toBeCloseTo(0.125, 10)
+    expect(r!.singleUl).toBeCloseTo(125, 10)
     expect(r!.totalMl).toBeCloseTo(0.75, 10)
     expect(r!.mlPerKg).toBeCloseTo(5, 10)
     expect(r!.warnings).toHaveLength(0)
@@ -43,5 +44,24 @@ describe('doseVolume', () => {
         concMgPerMl: 0,
       }),
     ).toBeNull()
+  })
+})
+
+describe('requiredConcentration', () => {
+  it('back-calculates formulation concentration and weighing mass', () => {
+    const r = requiredConcentration({
+      doseMgPerKg: 10,
+      targetMlPerKg: 10,
+      bodyWeightKg: 0.025,
+      animalCount: 6,
+      reserveFraction: 0.2,
+    })
+    expect(r).not.toBeNull()
+    expect(r!.concMgPerMl).toBeCloseTo(1, 10)
+    expect(r!.concPercent).toBeCloseTo(0.1, 10)
+    expect(r!.singleMl).toBeCloseTo(0.25, 10)
+    expect(r!.singleUl).toBeCloseTo(250, 10)
+    expect(r!.totalMl).toBeCloseTo(1.8, 10)
+    expect(r!.weighMg).toBeCloseTo(1.8, 10)
   })
 })

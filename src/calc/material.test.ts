@@ -17,6 +17,7 @@ describe('estimateMaterial', () => {
     expect(r!.doses).toBe(7)
     expect(r!.baseMg).toBeCloseTo(31.5, 10)
     expect(r!.totalMg).toBeCloseTo(37.8, 10)
+    expect(r!.weighMg).toBeCloseTo(37.8, 10)
     expect(r!.totalG).toBeCloseTo(0.0378, 10)
   })
 
@@ -34,7 +35,25 @@ describe('estimateMaterial', () => {
     expect(r!.totalMg).toBeCloseTo(2.5, 10)
   })
 
-  it('rejects invalid counts', () => {
+  it('supports single-dose override and salt/free-base adjustment', () => {
+    const r = estimateMaterial({
+      doseMgPerKg: 10,
+      bodyWeightKg: 0.025,
+      groups: 1,
+      animalsPerGroup: 6,
+      days: 1,
+      dosesPerDay: 1,
+      totalDosesOverride: 1,
+      reserveFraction: 0.2,
+      freeBaseFraction: 0.8,
+    })
+    expect(r).not.toBeNull()
+    expect(r!.baseMg).toBeCloseTo(1.5, 10)
+    expect(r!.totalMg).toBeCloseTo(1.8, 10)
+    expect(r!.weighMg).toBeCloseTo(2.25, 10)
+  })
+
+  it('rejects invalid counts or purity', () => {
     expect(
       estimateMaterial({
         doseMgPerKg: 10,
@@ -44,6 +63,18 @@ describe('estimateMaterial', () => {
         days: 7,
         dosesPerDay: 1,
         reserveFraction: 0,
+      }),
+    ).toBeNull()
+    expect(
+      estimateMaterial({
+        doseMgPerKg: 10,
+        bodyWeightKg: 0.025,
+        groups: 1,
+        animalsPerGroup: 6,
+        days: 7,
+        dosesPerDay: 1,
+        reserveFraction: 0,
+        freeBaseFraction: 1.2,
       }),
     ).toBeNull()
   })

@@ -1,32 +1,29 @@
 :root {
-  --paper: #dfe8e2;
-  --sheet: #f6faf7;
-  --ink: #17332c;
-  --ink-soft: #4a635b;
-  --spine: #b44a3c;
-  --copper: #1f4e43;
-  --copper-2: #2f6b5c;
-  --tape: #d7e8d4;
-  --warn-bg: #f3e4c4;
-  --warn: #6f4710;
-  --line: #c5d4c9;
-  --chip: #eef5f0;
-  --white: #fbfdfa;
+  --bg: #f4f6f5;
+  --backdrop: #e6ece9;
+  --surface: #ffffff;
+  --readout: #112a22;
+  --readout-line: rgba(255, 255, 255, 0.12);
+  --readout-muted: #93b5a8;
+  --readout-unit: #7cd8b7;
+  --accent: #078a5b;
+  --accent-dark: #056e48;
+  --accent-soft: #ebf7f2;
+  --ink: #111b17;
+  --ink-2: #475550;
+  --ink-3: #687872;
+  --line: #e4ebe7;
+  --line-strong: #cdd8d2;
+  --surface-subtle: #f7faf8;
+  --warn-bg: #fffbeb;
+  --warn-line: #f59e0b;
+  --warn-ink: #92400e;
+  --radius: 12px;
   --tabbar-h: 56px;
+  --topbar-h: 48px;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
-  --sans: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei',
-    system-ui, sans-serif;
-  --num: 'Tabular Nums', ui-sans-serif, var(--sans);
-
-  --van-primary-color: #1f4e43;
-  --van-field-label-width: 6.8em;
-  --van-cell-background: transparent;
-  --van-cell-text-color: #17332c;
-  --van-field-label-color: #4a635b;
-  --van-field-input-text-color: #17332c;
-  --van-border-color: #c5d4c9;
-  --van-cell-border-color: #c5d4c9;
-  --van-font-bold: 600;
+  --sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+    'Noto Sans SC', 'Microsoft YaHei', sans-serif;
 }
 
 *,
@@ -39,13 +36,19 @@ html,
 body {
   margin: 0;
   min-height: 100%;
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.45;
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 520px) {
+  body {
+    background: var(--backdrop);
+  }
 }
 
 #app {
@@ -71,28 +74,60 @@ a {
 .num {
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum';
-  letter-spacing: -0.02em;
 }
 
-.van-cell {
-  padding-left: 0;
-  padding-right: 0;
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.group-label {
+  margin: 14px 2px 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  background: #e7eeea;
+  border-radius: 10px;
+  gap: 3px;
+  margin-bottom: 12px;
+}
+
+.seg button {
+  border: 0;
   background: transparent;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.van-cell:after {
-  left: 0;
-  right: 0;
+.seg button.on {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
 }
 
-.van-field__control {
-  font-variant-numeric: tabular-nums;
-}
-
-.van-field__button {
-  padding-left: 8px;
-}
-
-.van-stepper {
-  --van-stepper-background: var(--chip);
+.warn-box {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  color: var(--warn-ink);
+  font-size: 13px;
+  line-height: 1.5;
 }

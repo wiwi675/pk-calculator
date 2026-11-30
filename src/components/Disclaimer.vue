@@ -8,16 +8,16 @@ defineProps<{
   <p class="note">
     <slot>{{
       text ??
-      '粗估工具，仅供实验准备参考，不能替代方案审核或临床判断。动物体重、损耗和制剂配制都会让实际用量偏离这里的数字。'
+      '以上结果用于实验准备阶段快速估算，实际称量、配制及给药请以实验方案和 SOP 为准。'
     }}</slot>
   </p>
 </template>
 
 <style scoped>
 .note {
-  margin: 0;
-  font-size: 12px;
+  margin: 12px 2px 0;
+  font-size: 11.5px;
   line-height: 1.55;
-  color: var(--ink-soft);
+  color: var(--ink-3);
 }
 </style>
