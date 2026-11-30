@@ -1,0 +1,98 @@
+:root {
+  --paper: #dfe8e2;
+  --sheet: #f6faf7;
+  --ink: #17332c;
+  --ink-soft: #4a635b;
+  --spine: #b44a3c;
+  --copper: #1f4e43;
+  --copper-2: #2f6b5c;
+  --tape: #d7e8d4;
+  --warn-bg: #f3e4c4;
+  --warn: #6f4710;
+  --line: #c5d4c9;
+  --chip: #eef5f0;
+  --white: #fbfdfa;
+  --tabbar-h: 56px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --sans: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei',
+    system-ui, sans-serif;
+  --num: 'Tabular Nums', ui-sans-serif, var(--sans);
+
+  --van-primary-color: #1f4e43;
+  --van-field-label-width: 6.8em;
+  --van-cell-background: transparent;
+  --van-cell-text-color: #17332c;
+  --van-field-label-color: #4a635b;
+  --van-field-input-text-color: #17332c;
+  --van-border-color: #c5d4c9;
+  --van-cell-border-color: #c5d4c9;
+  --van-font-bold: 600;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app {
+  min-height: 100svh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+  letter-spacing: -0.02em;
+}
+
+.van-cell {
+  padding-left: 0;
+  padding-right: 0;
+  background: transparent;
+}
+
+.van-cell:after {
+  left: 0;
+  right: 0;
+}
+
+.van-field__control {
+  font-variant-numeric: tabular-nums;
+}
+
+.van-field__button {
+  padding-left: 8px;
+}
+
+.van-stepper {
+  --van-stepper-background: var(--chip);
+}
